@@ -5,6 +5,6 @@ COPY --from=alpine:3.23 /usr/lib/libapk.so* /usr/lib/
 
 USER root
 
-RUN apk add --no-cache ffmpeg curl python3 py3-pip
+RUN apk add --no-cache ffmpeg curl
 
 USER node
