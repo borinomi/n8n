@@ -5,6 +5,6 @@ COPY --from=alpine:3.23 /usr/lib/libapk.so* /usr/lib/
 
 USER root
 
-RUN apk add --no-cache ffmpeg curl
+RUN apk add --no-cache ffmpeg curl yt-dlp
 
 USER node
