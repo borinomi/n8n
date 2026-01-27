@@ -13,8 +13,6 @@ services:
       - N8N_ALLOW_EXECUTE_COMMAND=true
       - N8N_ENABLE_NODE_DEV=true
       - NODES_EXCLUDE=[]
-      - N8N_FILESYSTEM_PATH_WHITELIST=/download
-
     volumes:
       - .n8n_data:/home/node/.n8n
       - ./download:/home/node/.n8n-files
