@@ -11,8 +11,26 @@ services:
       - N8N_PROTOCOL=http
       - WEBHOOK_URL=http://localhost:5678/
       - N8N_ALLOW_EXECUTE_COMMAND=true
+      - N8N_RUNNERS_ENABLED=true
+      - N8N_PROXY_HOPS=1
+      - NODE_FUNCTION_ALLOW_EXTERNAL=axios,cheerio
+      - N8N_ALLOW_EXECUTE_COMMAND=true
       - N8N_ENABLE_NODE_DEV=true
       - NODES_EXCLUDE=[]
+
     volumes:
-      - .n8n_data:/home/node/.n8n
+      - ./n8n_data:/home/node/.n8n
       - ./download:/home/node/.n8n-files
+
+  postgres:
+    image: postgres:16
+    restart: always
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - PGDATA=/var/lib/postgresql/data
+    ports:
+      - "${LAN_IP}:5432:5432"
+    volumes:
+      - ./pg_data:/var/lib/postgresql/data
